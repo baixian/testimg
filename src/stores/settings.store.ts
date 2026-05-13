@@ -24,6 +24,28 @@ type SettingsState = {
 };
 
 export const defaultApiBaseUrl = "https://api.tutujin.app/v1";
+const settingsStorageKey = "ai-image-settings";
+const legacySettingsStorageKey = "tutujin-settings";
+
+function migrateSettingsStorageKey() {
+  if (typeof window === "undefined") {
+    return;
+  }
+
+  const nextValue = window.localStorage.getItem(settingsStorageKey);
+
+  if (nextValue !== null) {
+    return;
+  }
+
+  const legacyValue = window.localStorage.getItem(legacySettingsStorageKey);
+
+  if (legacyValue !== null) {
+    window.localStorage.setItem(settingsStorageKey, legacyValue);
+  }
+}
+
+migrateSettingsStorageKey();
 
 export const useSettingsStore = create<SettingsState>()(
   persist(
@@ -56,7 +78,7 @@ export const useSettingsStore = create<SettingsState>()(
       }
     }),
     {
-      name: "tutujin-settings",
+      name: settingsStorageKey,
       storage: createJSONStorage(() => window.localStorage),
       merge: (persistedState, currentState) => {
         const typedState = persistedState as Partial<SettingsState> | undefined;

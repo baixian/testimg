@@ -1,6 +1,29 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
+const themeStorageKey = "ai-image-theme";
+const legacyThemeStorageKey = "tutujin-theme";
+
+function migrateThemeStorageKey() {
+  if (typeof window === "undefined") {
+    return;
+  }
+
+  const nextValue = window.localStorage.getItem(themeStorageKey);
+
+  if (nextValue !== null) {
+    return;
+  }
+
+  const legacyValue = window.localStorage.getItem(legacyThemeStorageKey);
+
+  if (legacyValue !== null) {
+    window.localStorage.setItem(themeStorageKey, legacyValue);
+  }
+}
+
+migrateThemeStorageKey();
+
 export type ThemeMode = "dark" | "light" | "system";
 
 type ThemeState = {
@@ -35,7 +58,7 @@ export const useThemeStore = create<ThemeState>()(
       }
     }),
     {
-      name: "tutujin-theme",
+      name: themeStorageKey,
       storage: createJSONStorage(() => window.localStorage)
     },
   ),

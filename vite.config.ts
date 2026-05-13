@@ -2,7 +2,7 @@ import path from "node:path";
 import type { IncomingHttpHeaders, IncomingMessage } from "node:http";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react-swc";
-import { tutujinDevProxyPath } from "./src/lib/api/browser-request";
+import { imageStudioDevProxyPath } from "./src/lib/api/browser-request";
 
 function resolveGithubPagesBase() {
   if (process.env.GITHUB_ACTIONS !== "true") {
@@ -57,17 +57,17 @@ function buildUpstreamHeaders(headers: IncomingHttpHeaders) {
   return nextHeaders;
 }
 
-function tutujinDevProxy(): Plugin {
+function imageStudioDevProxy(): Plugin {
   return {
-    name: "tutujin-dev-proxy",
+    name: "ai-image-dev-proxy",
     configureServer(server) {
       server.middlewares.use(async (request, response, next) => {
-        if (!request.url?.startsWith(`${tutujinDevProxyPath}/`)) {
+        if (!request.url?.startsWith(`${imageStudioDevProxyPath}/`)) {
           next();
           return;
         }
 
-        const encodedTarget = request.url.slice(tutujinDevProxyPath.length + 1);
+        const encodedTarget = request.url.slice(imageStudioDevProxyPath.length + 1);
 
         let targetUrl: URL;
 
@@ -128,7 +128,7 @@ function tutujinDevProxy(): Plugin {
 
 export default defineConfig({
   base: resolveGithubPagesBase(),
-  plugins: [react(), tutujinDevProxy()],
+  plugins: [react(), imageStudioDevProxy()],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "src"),

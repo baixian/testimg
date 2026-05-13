@@ -1,4 +1,4 @@
-const devProxyPrefix = "/__tutujin_proxy__";
+const devProxyPrefix = "/__ai_image_proxy__";
 
 function appendApiPath(apiBaseUrl: string, leafPath: string) {
   const normalized = apiBaseUrl.trim().replace(/\/+$/, "");
@@ -85,4 +85,4 @@ export function normalizeBrowserFetchError(endpoint: string, error: Error) {
   return "当前接口不允许浏览器跨域直连。请把该接口反向代理到同源路径，或改用支持 CORS 的 OpenAI 兼容接口。";
 }
 
-export const tutujinDevProxyPath = devProxyPrefix;
+export const imageStudioDevProxyPath = devProxyPrefix;

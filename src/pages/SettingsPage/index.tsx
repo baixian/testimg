@@ -741,22 +741,14 @@ export function SettingsPage() {
         description="OpenAI 兼容接口地址、API Key 和默认模型。模型只保留 gpt-image-2 与 gpt-image-1.5。"
         icon={<Lock size={20} aria-hidden="true" />}
       >
-        <div className="rounded-card border border-ink-border bg-ink-bg/40 px-4 py-3">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-ink-sub">
-              API 端点当前为{" "}
-              <code className="rounded-1 border border-ink-border/60 bg-ink-elevated px-1 py-0.5 font-mono text-xs">
-                {apiBaseUrl}
-              </code>
-            </p>
-            <button
-              type="button"
-              onClick={() => setShowAdvancedConfig((current) => !current)}
-              className="text-xs text-ink-sub transition-colors hover:text-ink-text"
-            >
-              {showAdvancedConfig ? "隐藏高级设置" : "高级设置"}
-            </button>
-          </div>
+        <div className="flex justify-end">
+          <button
+            type="button"
+            onClick={() => setShowAdvancedConfig((current) => !current)}
+            className="text-xs text-ink-sub transition-colors hover:text-ink-text"
+          >
+            {showAdvancedConfig ? "隐藏高级设置" : "高级设置"}
+          </button>
         </div>
 
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">

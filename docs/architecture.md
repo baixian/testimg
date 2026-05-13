@@ -1,4 +1,4 @@
-# Tutujin Clone Studio Architecture
+# AI Image Studio Architecture
 
 ## 技术栈
 

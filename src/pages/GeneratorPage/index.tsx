@@ -1196,9 +1196,7 @@ function ConfigPromptModal({
           <p className="text-[13px] text-ink-sub">
             {contextHint ?? "AI生图工作台是纯前端工具，需要你的 OpenAI 兼容 API Key 才能调用生图。"}
           </p>
-          <p className="text-[12px] text-ink-muted">
-            API 端点已固定为 <span className="font-mono">{fixedApiBaseUrl}</span>
-          </p>
+          <p className="text-[12px] text-ink-muted">保存后会直接用于当前工作台。</p>
         </header>
 
         <div className="space-y-4">
@@ -2121,7 +2119,7 @@ export function GeneratorPage() {
     }
 
     try {
-      await downloadImageUrl(record.imageUrl, `tutujin-${currentScene.id}-${Date.now()}-${index + 1}.png`);
+      await downloadImageUrl(record.imageUrl, `ai-image-${currentScene.id}-${Date.now()}-${index + 1}.png`);
       setStatusMessage("图片已开始下载。");
       setErrorMessage(null);
     } catch (error) {

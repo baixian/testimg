@@ -1,9 +1,17 @@
 (function () {
   try {
-    var KEY = "tutujin-theme";
+    var KEY = "ai-image-theme";
+    var LEGACY_KEY = "tutujin-theme";
     var stored = null;
     try {
       stored = window.localStorage.getItem(KEY);
+      if (stored === null) {
+        var legacyStored = window.localStorage.getItem(LEGACY_KEY);
+        if (legacyStored !== null) {
+          window.localStorage.setItem(KEY, legacyStored);
+          stored = legacyStored;
+        }
+      }
     } catch (error) {
       stored = null;
     }
