@@ -4,6 +4,20 @@ import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import { tutujinDevProxyPath } from "./src/lib/api/browser-request";
 
+function resolveGithubPagesBase() {
+  if (process.env.GITHUB_ACTIONS !== "true") {
+    return "/";
+  }
+
+  const repoName = process.env.GITHUB_REPOSITORY?.split("/")[1];
+
+  if (!repoName) {
+    return "/";
+  }
+
+  return `/${repoName}/`;
+}
+
 function readRequestBody(request: IncomingMessage) {
   return new Promise<Buffer>((resolve, reject) => {
     const chunks: Buffer[] = [];
@@ -113,6 +127,7 @@ function tutujinDevProxy(): Plugin {
 }
 
 export default defineConfig({
+  base: resolveGithubPagesBase(),
   plugins: [react(), tutujinDevProxy()],
   resolve: {
     alias: {

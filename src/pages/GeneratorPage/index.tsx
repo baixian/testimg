@@ -80,9 +80,9 @@ const focusableSelector = [
 ].join(",");
 const modelOptions = imageModelOptions;
 const rewriteModelOptions = [
-  { value: "gpt-4o-mini", label: "GPT-4o mini · 默认" },
-  { value: "gpt-5.2-chat", label: "GPT-5.2 Chat" },
-  { value: "gpt-5.5", label: "GPT-5.5" }
+  { value: "gpt-5.5", label: "GPT-5.5" },
+  { value: "gpt-5.4", label: "GPT-5.4" },
+  { value: "gpt-5.2", label: "GPT-5.2" }
 ] as const;
 const whiteBackgroundRule =
   "强制要求：纯白背景 RGB(255,255,255)，无任何阴影或渐变，严格符合亚马逊 / Temu / SHEIN 主图白底规范。";

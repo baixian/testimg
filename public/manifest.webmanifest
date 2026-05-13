@@ -2,15 +2,15 @@
   "name": "AI生图工作台",
   "short_name": "AI生图",
   "description": "AI生图工作台，覆盖场景路由、本地数据结构与工作台壳层。",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": ".",
+  "scope": ".",
   "display": "standalone",
   "background_color": "#0a0a0b",
   "theme_color": "#0a0a0b",
   "lang": "zh-CN",
   "icons": [
     {
-      "src": "/favicon.svg",
+      "src": "favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml"
     }

@@ -39,43 +39,50 @@ function withSuspense(node: React.ReactNode) {
   return <Suspense fallback={<PendingView />}>{node}</Suspense>;
 }
 
-export const router = createBrowserRouter([
+const routerBasename = import.meta.env.BASE_URL.replace(/\/$/, "") || "/";
+
+export const router = createBrowserRouter(
+  [
+    {
+      path: "/",
+      element: <AppShell />,
+      children: [
+        {
+          index: true,
+          element: withSuspense(<HomePage />)
+        },
+        {
+          path: "app/:sceneId",
+          element: withSuspense(<GeneratorPage />)
+        },
+        {
+          path: "history",
+          element: withSuspense(<HistoryPage />)
+        },
+        {
+          path: "settings",
+          element: withSuspense(<SettingsPage />)
+        },
+        {
+          path: "settings/logs",
+          element: withSuspense(<ApiCallLogsPage />)
+        },
+        {
+          path: "library",
+          element: withSuspense(<LibraryListPage />)
+        },
+        {
+          path: "gallery",
+          element: withSuspense(<GalleryPage />)
+        },
+        {
+          path: "*",
+          element: <Navigate to="/" replace />
+        }
+      ]
+    }
+  ],
   {
-    path: "/",
-    element: <AppShell />,
-    children: [
-      {
-        index: true,
-        element: withSuspense(<HomePage />)
-      },
-      {
-        path: "app/:sceneId",
-        element: withSuspense(<GeneratorPage />)
-      },
-      {
-        path: "history",
-        element: withSuspense(<HistoryPage />)
-      },
-      {
-        path: "settings",
-        element: withSuspense(<SettingsPage />)
-      },
-      {
-        path: "settings/logs",
-        element: withSuspense(<ApiCallLogsPage />)
-      },
-      {
-        path: "library",
-        element: withSuspense(<LibraryListPage />)
-      },
-      {
-        path: "gallery",
-        element: withSuspense(<GalleryPage />)
-      },
-      {
-        path: "*",
-        element: <Navigate to="/" replace />
-      }
-    ]
-  }
-]);
+    basename: routerBasename,
+  },
+);
