@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="AI生图">
+  <rect width="128" height="128" rx="28" fill="#0a0a0b" />
+  <rect x="18" y="18" width="92" height="92" rx="22" fill="#18181b" stroke="#c9a96e" stroke-width="4" />
+  <path d="M36 42h56v10H69v34H59V52H36z" fill="#f4f4f5" />
+  <circle cx="92" cy="90" r="8" fill="#e8a063" />
+</svg>

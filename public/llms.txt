@@ -1,0 +1,3 @@
+# AI生图工作台
+
+用于 AI生图工作台 的前端工程，采用 React、Vite、Tailwind、Zustand 与 Dexie。
